@@ -108,9 +108,10 @@ body {
   .nav a { padding: 6px 7px; font-size: .84rem; }
 }
 
+/* the current page is marked only softly, so it doesn't draw the eye */
 .nav a[aria-current="page"] {
-  background: var(--green);
-  color: #f6f1e7;
+  background: rgba(59, 93, 74, .09);
+  color: var(--green);
 }
 
 .logo {
