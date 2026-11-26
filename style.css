@@ -91,13 +91,21 @@ body {
   transition: background-color .2s;
 }
 .nav a:hover { background: rgba(59, 93, 74, .09); }
-@media (max-width: 420px) {
+/* phones: shrink logo and menu a little so they stay on one line */
+@media (max-width: 480px) {
   .top { padding-left: 14px; padding-right: 14px; gap: 8px; }
-  .logo { gap: 8px; }
-  .logo-flower { width: 32px; height: 32px; }
-  .logo-text { font-size: 1.35rem; }
-  .nav { gap: 2px; }
-  .nav a { padding: 8px 10px; font-size: .95rem; }
+  .logo { gap: 7px; }
+  .logo-flower { width: 28px; height: 28px; }
+  .logo-text { font-size: 1.2rem; }
+  .nav { gap: 0; }
+  .nav a { padding: 7px 7px; font-size: .9rem; }
+}
+@media (max-width: 385px) {
+  .top { padding-left: 10px; padding-right: 10px; gap: 4px; }
+  .logo { gap: 5px; }
+  .logo-flower { width: 26px; height: 26px; }
+  .logo-text { font-size: 1.1rem; }
+  .nav a { padding: 6px 7px; font-size: .84rem; }
 }
 
 .nav a[aria-current="page"] {
