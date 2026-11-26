@@ -7,7 +7,7 @@
   <meta name="description" content="Julekrybber – Familien Jervad.">
   <meta name="theme-color" content="#f6f1e7">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2026-11-20">
+  <link rel="stylesheet" href="style.css?v=2026-11-26">
   <script src="season.js?v=2026-11-20"></script>
 </head>
 <body>
@@ -17,6 +17,7 @@
       <span class="logo-text">jervad<span class="logo-tld">.dk</span></span>
     </a>
     <nav class="nav" aria-label="Hovedmenu">
+      <a href="./">Forside</a>
       <a href="om.html">Om os</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
@@ -30,31 +31,78 @@
     </svg>
 
     <section class="page-hero">
-      <p class="eyebrow">Kommer snart</p>
+      <p class="eyebrow">Billeder</p>
       <h1>Julekrybber <span class="h1-lead">fra samlingen</span></h1>
     </section>
 
     <section class="page">
-      <div class="panel panel-soon card-krybbe">
-        <svg class="icon soon-icon" viewBox="-30 -36 60 60" aria-hidden="true">
-          <g transform="translate(0 2) scale(1.3)">
-          <use href="#star" fill="#f2c14e" transform="translate(0 -20) scale(.8)"/>
-          <g stroke="#f6e7c8" stroke-width="2.6" stroke-linecap="round" fill="none">
-            <path d="M-15 0 L-9 16 M15 0 L9 16 M-15 16 L-5 0 M15 16 L5 0"/>
-          </g>
-          <path d="M-18 -4 C-12 -9 12 -9 18 -4 L14 4 L-14 4 Z" fill="#e7b85a"/>
-          <path d="M-14 -6 l3 -4 M-8 -8 l1 -5 M-2 -8 l-1 -5 M4 -8 l2 -4 M10 -7 l3 -4" stroke="#f2d38a" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M-18 -2 L18 -2 L14 4 L-14 4 Z" fill="#8a4a2c"/>
-          </g>
-        </svg>
-        <p>Her kommer snart billeder af julekrybberne.</p>
-        <p><a href="./">← Tilbage til forsiden</a></p>
+      <div class="gallery gallery-few">
+      <button type="button" data-i="0"><img src="billeder/julekrybber/img_2449.jpg" alt="Udskåret julekrybbe i mørkt træ med Maria, Josef, Jesusbarnet og to dyr" width="1600" height="1200" loading="lazy"></button>
       </div>
+      <p class="gallery-note">Flere julekrybber kommer snart.</p>
+
+      <p class="back-home"><a href="./">← Til forsiden</a></p>
     </section>
+
+    <dialog class="viewer" aria-label="Billedviser">
+      <img alt="">
+      <button type="button" class="viewer-btn viewer-close" aria-label="Luk">×</button>
+      <button type="button" class="viewer-btn viewer-prev" aria-label="Forrige billede">‹</button>
+      <button type="button" class="viewer-btn viewer-next" aria-label="Næste billede">›</button>
+      <p class="viewer-count"></p>
+    </dialog>
   </main>
 
   <footer class="foot">
     <p>© <span class="year">2026</span> Familien Jervad</p>
   </footer>
+  <script>
+    (function () {
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.gallery button'));
+      var viewer = document.querySelector('.viewer');
+      var big = viewer.querySelector('img');
+      var count = viewer.querySelector('.viewer-count');
+      var current = 0;
+
+      // with a single photo there is nothing to step through
+      if (thumbs.length < 2) {
+        viewer.querySelector('.viewer-prev').hidden = true;
+        viewer.querySelector('.viewer-next').hidden = true;
+        count.hidden = true;
+      }
+
+      function show(i) {
+        current = (i + thumbs.length) % thumbs.length;
+        var img = thumbs[current].querySelector('img');
+        big.src = img.src;
+        big.alt = img.alt;
+        count.textContent = (current + 1) + ' / ' + thumbs.length;
+      }
+
+      thumbs.forEach(function (btn, i) {
+        btn.addEventListener('click', function () {
+          show(i);
+          viewer.showModal();
+        });
+      });
+
+      viewer.querySelector('.viewer-close').addEventListener('click', function () { viewer.close(); });
+      viewer.querySelector('.viewer-prev').addEventListener('click', function () { show(current - 1); });
+      viewer.querySelector('.viewer-next').addEventListener('click', function () { show(current + 1); });
+
+      // click on the dark area around the photo closes it
+      viewer.addEventListener('click', function (e) {
+        if (e.target === viewer) viewer.close();
+      });
+
+      viewer.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+
+      // return focus to the photo you came from
+      viewer.addEventListener('close', function () { thumbs[current].focus(); });
+    })();
+  </script>
 </body>
 </html>
