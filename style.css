@@ -695,15 +695,7 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   margin: clamp(40px, 7vw, 64px) 0 0;
   text-align: center;
 }
-.back-home a {
-  color: var(--green);
-  font-weight: 600;
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 999px;
-}
-.back-home a:hover { background: rgba(59, 93, 74, .09); }
-.back-home a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* the link itself uses the same green button as the 404 page (.send) */
 
 /* galleries that only have a few photos so far: show them larger */
 .gallery-few {
@@ -734,34 +726,48 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   max-height: 100vh;
   width: 100vw;
   height: 100vh;
+  overflow: hidden;
 }
-.viewer::backdrop { background: rgba(18, 26, 21, .92); }
+.viewer::backdrop { background: rgba(18, 26, 21, .94); }
 .viewer[open] {
   display: flex;
   align-items: center;
   justify-content: center;
 }
+/* viewer.js sizes the photo to fill the screen; these are fallbacks */
 .viewer img {
-  max-width: min(92vw, 1000px);
-  max-height: 82vh;
+  max-width: none;
+  width: min(92vw, 1000px);
+  height: auto;
   border-radius: 10px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  transition: transform .25s ease;
 }
+.viewer.is-zoomed img { cursor: grab; border-radius: 0; }
+.viewer.is-zoomed img:active { cursor: grabbing; transition: none; }
+/* the buttons stay on top of a zoomed photo */
+.viewer-btn, .viewer-count { z-index: 1; }
 .viewer-btn {
   position: absolute;
   width: 48px;
   height: 48px;
   border: 0;
   border-radius: 50%;
-  background: rgba(246, 241, 231, .14);
+  background: rgba(20, 30, 24, .55);
   color: #f6f1e7;
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
 }
-.viewer-btn:hover { background: rgba(246, 241, 231, .26); }
+.viewer-btn:hover { background: rgba(20, 30, 24, .8); }
 .viewer-btn:focus-visible { outline: 3px solid var(--gold); }
 .viewer-close { top: 16px; right: 16px; }
+.viewer-zoom  { top: 16px; right: 76px; }
 .viewer-prev  { left: 16px; top: 50%; translate: 0 -50%; }
 .viewer-next  { right: 16px; top: 50%; translate: 0 -50%; }
 .viewer-count {
@@ -772,9 +778,14 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   text-align: center;
   color: #cfdcd2;
   font-size: .9rem;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
 }
 @media (max-width: 600px) {
   .viewer-prev, .viewer-next { top: auto; bottom: 8px; translate: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer img { transition: none; }
 }
 
 /* contact form */

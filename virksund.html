@@ -108,12 +108,13 @@
         </div>
       </section>
 
-      <p class="back-home"><a href="./">← Til forsiden</a></p>
+      <p class="back-home"><a class="send" href="./">Til forsiden</a></p>
     </section>
 
     <dialog class="viewer" aria-label="Billedviser">
       <img alt="">
       <button type="button" class="viewer-btn viewer-close" aria-label="Luk">×</button>
+      <button type="button" class="viewer-btn viewer-zoom" aria-label="Zoom ind">+</button>
       <button type="button" class="viewer-btn viewer-prev" aria-label="Forrige billede">‹</button>
       <button type="button" class="viewer-btn viewer-next" aria-label="Næste billede">›</button>
       <p class="viewer-count"></p>
@@ -123,46 +124,6 @@
   <footer class="foot">
     <p>© <span class="year">2026</span> Familien Jervad</p>
   </footer>
-  <script>
-    (function () {
-      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.album button'));
-      var viewer = document.querySelector('.viewer');
-      var big = viewer.querySelector('img');
-      var count = viewer.querySelector('.viewer-count');
-      var current = 0;
-
-      function show(i) {
-        current = (i + thumbs.length) % thumbs.length;
-        var img = thumbs[current].querySelector('img');
-        big.src = img.src;
-        big.alt = img.alt;
-        count.textContent = (current + 1) + ' / ' + thumbs.length;
-      }
-
-      thumbs.forEach(function (btn, i) {
-        btn.addEventListener('click', function () {
-          show(i);
-          viewer.showModal();
-        });
-      });
-
-      viewer.querySelector('.viewer-close').addEventListener('click', function () { viewer.close(); });
-      viewer.querySelector('.viewer-prev').addEventListener('click', function () { show(current - 1); });
-      viewer.querySelector('.viewer-next').addEventListener('click', function () { show(current + 1); });
-
-      // click on the dark area around the photo closes it
-      viewer.addEventListener('click', function (e) {
-        if (e.target === viewer) viewer.close();
-      });
-
-      viewer.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') show(current - 1);
-        if (e.key === 'ArrowRight') show(current + 1);
-      });
-
-      // return focus to the photo you came from
-      viewer.addEventListener('close', function () { thumbs[current].focus(); });
-    })();
-  </script>
+  <script src="viewer.js"></script>
 </body>
 </html>
