@@ -19,10 +19,40 @@
 
   if (built.indexOf(season) === -1) season = 'spring';
   document.documentElement.setAttribute('data-season', season);
+  document.documentElement.classList.add('js'); // the phone menu needs JavaScript; without it the links stay visible
 })();
 
 // Keep the copyright year in the footer current.
 document.addEventListener('DOMContentLoaded', function () {
   var year = String(new Date().getFullYear());
   document.querySelectorAll('.year').forEach(function (el) { el.textContent = year; });
+});
+
+// Phone menu: the ☰ button opens and closes the list of pages.
+// It closes again on Escape, on a click outside it, or when a link is chosen.
+document.addEventListener('DOMContentLoaded', function () {
+  var header = document.querySelector('.top');
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('hovedmenu');
+  if (!header || !toggle || !nav) return;
+
+  function setOpen(open) {
+    header.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function () {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', function (e) {
+    if (!header.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
 });
