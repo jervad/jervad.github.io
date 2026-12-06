@@ -556,6 +556,8 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   color: var(--soft);
 }
 .foot p { margin: 0; }
+/* who built the site: quieter than the line above, so the site stays clearly theirs */
+.foot .foot-credit { margin-top: 3px; font-size: .78rem; opacity: .75; }
 
 /* soft light and darker patches inside the coloured bands, like a watercolour wash
    (one stretched image per band, so there are no tile edges) */
