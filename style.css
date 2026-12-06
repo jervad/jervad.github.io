@@ -55,10 +55,19 @@ html { color-scheme: light; scrollbar-gutter: stable; }
 
 body {
   margin: 0;
+  /* a short seasonal sky at the top that fades into watercolour paper: soft warm washes
+     (one big wash over the window, so there are no tile edges) plus a fine grain.
+     The front page (body.home) has its own taller sky with the scene. */
   background:
-    radial-gradient(1200px 500px at 85% -110px, var(--glow-warm) 0%, transparent 60%),
-    radial-gradient(900px 500px at -10% 110px, var(--glow-cool) 0%, transparent 55%),
+    radial-gradient(260px 46px at 18% 30%, rgba(255,255,255,.75), transparent 70%), radial-gradient(180px 34px at 26% 26%, rgba(255,255,255,.6), transparent 70%), radial-gradient(300px 50px at 80% 44%, rgba(255,255,255,.6), transparent 70%), radial-gradient(200px 36px at 88% 40%, rgba(255,255,255,.5), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 72%, rgba(246,241,231,0) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38  0 0 0 0 .31  0 0 0 0 .2  0 0 0 .22 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' preserveAspectRatio='none'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92  0 0 0 0 .76  0 0 0 0 .58  1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .72  0 0 0 0 .82  0 0 0 0 .70  0 1.5 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
     var(--bg);
+  background-size: 100% 420px, 100% 420px, 100% 420px, 100% 420px, 100% 420px, 240px 240px, cover, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, no-repeat;
+  background-position: top, top, top, top, top, center top, center, top;
+  background-attachment: scroll, scroll, scroll, scroll, scroll, scroll, fixed, scroll;
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.55;
@@ -548,6 +557,211 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 }
 .foot p { margin: 0; }
 
+/* soft light and darker patches inside the coloured bands, like a watercolour wash
+   (one stretched image per band, so there are no tile edges) */
+:root {
+  /* slightly uneven, painted-looking wave edges, with a faint darker rim where the paint dried */
+  --band-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-100%25' width='110%25' height='300%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='4' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M0 40 C300 0 800 46 1200 8 L1200 70 L0 70 Z' filter='url(%23r)'/%3E%3C/svg%3E") top / 100% 40px no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 78px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-100%25' width='110%25' height='300%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='4' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M0 -30 L1200 -30 L1200 26 C860 -4 380 48 0 18 Z' filter='url(%23r)'/%3E%3C/svg%3E") bottom / 100% 40px no-repeat;
+  --band-rims: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-100%25' width='110%25' height='300%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='4' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3Cpath d='M0 40 C300 0 800 46 1200 8' fill='none' stroke='rgba(110,60,35,0.1)' stroke-width='4' filter='url(%23r)'/%3E%3C/svg%3E") top / 100% 40px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-100%25' width='110%25' height='300%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='2' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='4' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3Cpath d='M1200 26 C860 -4 380 48 0 18' fill='none' stroke='rgba(110,60,35,0.1)' stroke-width='4' filter='url(%23r)'/%3E%3C/svg%3E") bottom / 100% 40px no-repeat;
+}
+:root { --band-wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='500' preserveAspectRatio='none'%3E%3Cfilter id='d' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0022 .006' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .26  0 0 0 0 .16  0.525 0 0 0 -0.210'/%3E%3C/filter%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .008' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0.770 0 0 -0.315'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"); }
+
+/* ---------- front page story: greeting, "lige nu", chapters ---------- */
+
+.story {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+  position: relative;
+}
+
+.signed {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 40px);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(44px, 7vw, 70px) 0;
+}
+/* the greeting sits on a soft golden band with wavy edges, like the sections below */
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--band-rims), var(--band-wash) center / 100% 100% no-repeat, #fbf7ee;
+  -webkit-mask: var(--band-mask);
+  mask: var(--band-mask);
+}
+.intro-photo {
+  flex: 0 0 auto;
+  width: clamp(140px, 24vw, 200px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 8px 20px -12px rgba(44, 58, 48, .6);
+}
+.intro h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+  color: var(--green);
+}
+.intro p { margin: 0 0 8px; color: var(--soft); font-size: 1.08rem; }
+.intro .signed { margin: 4px 0 0; color: var(--gold); }
+
+@media (max-width: 600px) {
+  .intro { flex-direction: column; text-align: center; }
+}
+
+.now {
+  max-width: 760px;
+  margin: 28px auto 8px;
+  text-align: center;
+  color: var(--soft);
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+.now > .season { display: none; }
+:root:not([data-season]) .now .season-spring,
+[data-season="spring"] .now .season-spring,
+[data-season="summer"] .now .season-summer,
+[data-season="autumn"] .now .season-autumn,
+[data-season="winter"] .now .season-winter-only,
+[data-season="christmas"] .now .season-christmas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 6px;
+}
+.now-icon { width: 30px; height: 30px; margin-right: 4px; }
+.now-when {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+.now a { color: var(--green); font-weight: 600; }
+
+.story .chapter {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+}
+.story .chapter:nth-of-type(even) .chapter-img { order: 2; }
+
+.chapter-img {
+  display: block;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 1px 2px rgba(44, 58, 48, .08), 0 18px 36px -20px rgba(44, 58, 48, .6);
+}
+.chapter-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.chapter-img:hover img { transform: scale(1.03); }
+
+.chapter-text > .chapter-kicker {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+.story .chapter h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.1;
+}
+.story .chapter h2 a { color: var(--green); text-decoration: none; }
+.story .chapter-krybbe h2 a { color: #8f2a33; }
+.chapter-text > p { margin: 0 0 10px; color: var(--soft); font-size: 1.05rem; }
+.chapter-text > .signed { margin-top: -2px; color: var(--gold); font-size: 1.15rem; }
+
+.chapter-more {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.chapter-more:hover { background: #2b4537; }
+.chapter-krybbe .chapter-more { background: #a8343a; }
+.chapter-krybbe .chapter-more:hover { background: #7d2430; }
+.chapter-more:focus-visible, .story .chapter h2 a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* every other section sits on a full-width colour band with wavy edges, like the hills in the scene */
+.story .chapter {
+  position: relative;
+  margin-top: 0; /* the Virksund page's .chapter adds a top margin; not wanted here */
+  padding: clamp(56px, 8vw, 92px) 0;
+}
+.story .now + .chapter { padding-top: 48px; }
+.story .chapter:nth-of-type(even)::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw;
+  transform: translateX(-50%); -webkit-mask: var(--band-mask); mask: var(--band-mask); }
+.chapter-krybbe::before { background: var(--band-rims), var(--band-wash) center / 100% 100% no-repeat, #f2dfda; }
+.chapter-gospel::before { background: var(--band-rims), var(--band-wash) center / 100% 100% no-repeat, #e1ebdf; }
+.story { isolation: isolate; }
+
+@media (max-width: 700px) {
+  .story .chapter { grid-template-columns: 1fr; gap: 18px; }
+  .story .chapter:nth-of-type(even) .chapter-img { order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-img img { transition: none; }
+  .chapter-img:hover img { transform: none; }
+}
+
+/* ---------- front page background ---------- */
+/* a soft sky behind the header and the scene (the colours follow the season), ending behind the hills;
+   below it the same watercolour paper as the other pages */
+:root { --sky-top: #d6e7f2; --sky-mid: #e8f1ef; --sky-low: #f6f3e4; }
+:root[data-season="summer"] { --sky-top: #c6e1f3; --sky-mid: #e2eff2; --sky-low: #fbf1d6; }
+:root[data-season="autumn"] { --sky-top: #dfe3ea; --sky-mid: #f1e6da; --sky-low: #f8dcc0; }
+:root[data-season="winter"] { --sky-top: #d5e0ea; --sky-mid: #e6edf3; --sky-low: #f3f4f5; }
+:root[data-season="christmas"] { --sky-top: #cdd9e7; --sky-mid: #e3eaf2; --sky-low: #f5f2ee; }
+body.home {
+  background:
+    radial-gradient(260px 46px at 18% 34%, rgba(255,255,255,.75), transparent 70%), radial-gradient(180px 34px at 26% 30%, rgba(255,255,255,.6), transparent 70%), radial-gradient(300px 50px at 78% 52%, rgba(255,255,255,.6), transparent 70%), radial-gradient(200px 36px at 86% 48%, rgba(255,255,255,.5), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38  0 0 0 0 .31  0 0 0 0 .2  0 0 0 .22 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' preserveAspectRatio='none'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92  0 0 0 0 .76  0 0 0 0 .58  1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .72  0 0 0 0 .82  0 0 0 0 .70  0 1.5 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--bg);
+  background-size: 100% calc(126px + clamp(32px, 7vw, 80px) + clamp(44px, 9.45vw, 87px) + min(100vw, 960px) * .34), 100% calc(126px + clamp(32px, 7vw, 80px) + clamp(44px, 9.45vw, 87px) + min(100vw, 960px) * .34), 100% calc(126px + clamp(32px, 7vw, 80px) + clamp(44px, 9.45vw, 87px) + min(100vw, 960px) * .34), 100% calc(126px + clamp(32px, 7vw, 80px) + clamp(44px, 9.45vw, 87px) + min(100vw, 960px) * .34), 100% calc(126px + clamp(32px, 7vw, 80px) + clamp(44px, 9.45vw, 87px) + min(100vw, 960px) * .34), 240px 240px, cover, auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, no-repeat;
+  background-position: top, top, top, top, top, center top, center, top;
+  background-attachment: scroll, scroll, scroll, scroll, scroll, scroll, fixed, scroll;
+}
+
 /* ---------- sub pages ---------- */
 
 .page-hero {
@@ -579,45 +793,13 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .panel-soon .soon-icon { width: 76px; height: 76px; margin: 0 auto 16px; }
 .panel-soon p { font-size: 1.1rem; }
 .panel-soon.card-garden { border-color: rgba(79, 122, 58, .35); background: linear-gradient(150deg, #eef4dc 0%, #d2e3b5 100%); }
-.panel-soon.card-gospel { background: linear-gradient(150deg, #3b5d4a, #2b4537); color: #f6f1e7; }
 .panel-soon.card-krybbe { background: linear-gradient(150deg, #a8343a, #7d2430); color: #f6f1e7; }
 .panel-soon.card-gospel p, .panel-soon.card-krybbe p { color: inherit; opacity: .92; }
+/* the julekrybbe page heading keeps the front page's red */
+.page-krybbe .page-hero h1 { color: #8f2a33; }
 .panel-soon a { color: inherit; font-weight: 600; }
 .panel-soon.card-garden a { color: var(--green); }
 
-/* about page */
-.panel-portrait {
-  max-width: 760px;
-  padding-top: clamp(12px, 2vw, 16px);
-}
-
-.portrait {
-  margin: 0 calc(clamp(22px, 5vw, 36px) * -1 + clamp(12px, 2vw, 16px)) 22px;
-}
-
-.portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-}
-
-.portrait figcaption {
-  margin-top: 16px;
-  text-align: center;
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 4vw, 1.9rem);
-  color: var(--green);
-}
-
-.portrait .name { white-space: nowrap; }
-
-.portrait .amp {
-  font-style: italic;
-  color: var(--gold);
-}
-
-.panel-portrait > p { text-align: center; }
 
 /* gallery */
 .gallery {
@@ -749,6 +931,10 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 600px) {
   .gallery-few { grid-template-columns: 1fr; gap: 12px; }
 }
+/* a single illustration in place of photos that haven't arrived yet */
+.soon-art { max-width: 620px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(44, 58, 48, .08), 0 18px 36px -20px rgba(44, 58, 48, .6); }
+.soon-art img { display: block; width: 100%; height: auto; }
+
 .gallery-note {
   margin: 28px auto 0;
   max-width: 620px;
@@ -899,3 +1085,126 @@ a.send {
   margin-top: 12px;
   text-decoration: none;
 }
+
+/* ---------- julekrybber page: a short story in parts, with photos ---------- */
+/* everything is scoped to .krybbe so the front page and Virksund chapters are untouched */
+.krybbe { max-width: 980px; margin: 0 auto; padding: 0 16px 64px; position: relative; isolation: isolate; }
+.krybbe .kr-part { position: relative; padding: clamp(44px, 7vw, 80px) 0; }
+.krybbe .kr-part:first-child { padding-top: clamp(48px, 7vw, 80px); }
+/* the same soft red wave band as the front page's julekrybbe section */
+.krybbe .kr-band::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw;
+  transform: translateX(-50%); -webkit-mask: var(--band-mask); mask: var(--band-mask);
+  background: var(--band-rims), var(--band-wash) center / 100% 100% no-repeat, #f2dfda; }
+
+.krybbe .chapter-kicker { margin: 0 0 4px; text-transform: uppercase; letter-spacing: .18em; font-size: .74rem; font-weight: 600; color: var(--rose); }
+.krybbe h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4.6vw, 2.5rem); line-height: 1.1; color: #8f2a33; }
+.krybbe p { color: var(--soft); font-size: 1.05rem; }
+.krybbe .kr-text p { margin: 0 0 10px; }
+
+/* text beside one photo, alternating sides */
+.kr-split { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(24px, 5vw, 56px); }
+.krybbe .kr-photo { display: block; }
+.krybbe .kr-photo button { width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; box-shadow: 0 1px 2px rgba(44, 58, 48, .08), 0 18px 36px -20px rgba(44, 58, 48, .6); }
+
+/* section heading block for the wider parts */
+.kr-head { max-width: 640px; margin: 0 auto 28px; text-align: center; }
+.kr-head p:last-child { margin: 0; text-wrap: balance; }
+
+/* "from all over the world": photos with short captions */
+.kr-world figcaption { margin-top: 8px; font-size: .95rem; line-height: 1.45; color: var(--soft); }
+.kr-world figcaption b { color: var(--ink); font-weight: 600; }
+
+/* a small, light-hearted aside */
+.kr-aside { max-width: 600px; margin: clamp(36px, 6vw, 56px) auto 0; padding: 22px 26px; border-radius: 18px;
+  background: #fffdf8; border: 1px dashed rgba(143, 42, 51, .35); text-align: center; }
+.krybbe .kr-aside p { margin: 0 0 8px; }
+.krybbe .kr-aside .kr-aside-punch { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: #8f2a33; }
+
+/* who is in the manger: small cards */
+.kr-figures { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kr-figures li { background: rgba(255, 253, 248, .82); border-radius: 16px; padding: 16px 18px 14px;
+  box-shadow: 0 1px 2px rgba(44, 58, 48, .06), 0 10px 24px -18px rgba(44, 58, 48, .5); }
+.kr-figures h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: #8f2a33; }
+.krybbe .kr-figures p { margin: 0; font-size: .95rem; line-height: 1.45; }
+
+/* a little history: three steps on a line */
+.kr-time { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
+.kr-time::before { content: ""; position: absolute; top: 9px; left: 8%; right: 8%; border-top: 2px dotted rgba(217, 149, 47, .55); }
+.kr-time li { position: relative; text-align: center; padding-top: 30px; }
+.kr-time li::before { content: ""; position: absolute; top: 2px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--bg); }
+.kr-year { display: block; margin-bottom: 4px; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--gold); }
+.krybbe .kr-time p { margin: 0; font-size: .98rem; text-wrap: balance; }
+
+/* closing words */
+.kr-close { text-align: center; padding-bottom: 0 !important; }
+.krybbe .kr-quote { max-width: 30ch; margin: 0 auto; font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 3.6vw, 1.85rem); line-height: 1.35; color: var(--green); text-wrap: balance; }
+.kr-close .signed { margin: 10px 0 0; }
+
+@media (max-width: 860px) {
+  .kr-figures { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .kr-split { grid-template-columns: 1fr; gap: 20px; }
+  .kr-time { grid-template-columns: 1fr; gap: 22px; max-width: 420px; }
+  .kr-time::before { display: none; }
+  .kr-time li { padding-top: 26px; }
+}
+@media (max-width: 480px) {
+  .kr-figures { grid-template-columns: 1fr; }
+  .kr-world figcaption { font-size: .88rem; }
+}
+.krybbe .signed { color: var(--gold); }
+
+/* ---------- om os: one portrait and a few words for each of them ---------- */
+.people { position: relative; isolation: isolate; max-width: 900px; margin: 0 auto; padding: clamp(48px, 7vw, 76px) 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 64px); }
+/* the same paper-white wave band as the greeting on the front page */
+.people::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  -webkit-mask: var(--band-mask); mask: var(--band-mask); background: var(--band-rims), var(--band-wash) center / 100% 100% no-repeat, #fbf7ee; }
+.person { text-align: center; }
+.person-photo { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin: 0 auto 20px;
+  border-radius: 22px; border: 5px solid #fff; box-shadow: 0 1px 2px rgba(44, 58, 48, .08), 0 18px 36px -20px rgba(44, 58, 48, .6); }
+.person h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3.6vw, 2rem); line-height: 1.15; color: var(--green); }
+.person p { margin: 0 auto 10px; max-width: 38ch; color: var(--soft); font-size: 1.05rem; }
+.person .person-soon { font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
+@media (max-width: 700px) {
+  .people { grid-template-columns: 1fr; gap: 48px; }
+  .person-photo { width: min(78%, 280px); }
+}
+
+/* "Til forsiden" at the bottom of the sub pages: a quiet outlined pill, so it doesn't compete with the content
+   (the contact form's send button and the 404 button keep the solid green) */
+.back-home .send {
+  padding: 7px 18px;
+  background: transparent;
+  border: 1px solid rgba(59, 93, 74, .35);
+  color: var(--green);
+  font-size: .95rem;
+  font-weight: 500;
+}
+.back-home .send:hover { background: rgba(59, 93, 74, .08); border-color: rgba(59, 93, 74, .55); }
+/* a little more air between the "Fra hele verden" intro and the photos */
+
+/* "Fra hele verden": photos in real rows, read left to right in the order of the HTML.
+   Each figure spans two grid rows (photo, caption) via subgrid, so the photos in a row stand on
+   one line like on a shelf and the captions line up underneath. */
+.krybbe .kr-world { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 22px; row-gap: 0; align-items: start; }
+.krybbe .kr-world figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; margin: 0 0 30px; }
+.krybbe .kr-world button { align-self: end; justify-self: center; width: auto; max-width: 100%; aspect-ratio: auto; border-radius: 14px; }
+.krybbe .kr-world img { width: auto; max-width: 100%; height: auto; max-height: 340px; }
+.krybbe .kr-world figcaption { align-self: start; }
+@media (max-width: 700px) {
+  .krybbe .kr-world { grid-template-columns: repeat(2, 1fr); column-gap: 12px; }
+  .krybbe .kr-world figure { margin-bottom: 20px; }
+  .krybbe .kr-world img { max-height: 230px; }
+}
+
+/* the collection grouped by region: a small heading with a hairline on each side above each group */
+.kr-region { display: flex; align-items: center; gap: 18px; margin: clamp(34px, 5vw, 50px) 0 22px;
+  font-family: var(--serif); font-weight: 400; font-size: clamp(1.45rem, 3.2vw, 1.8rem); color: #8f2a33; }
+.kr-region::before, .kr-region::after { content: ""; flex: 1; border-top: 1px solid rgba(143, 42, 51, .22); }
+/* more air between Inge's "Fra hele verden" text and the first group of photos */
+.kr-head + .kr-region { margin-top: 68px; }
+@media (max-width: 700px) { .kr-head + .kr-region { margin-top: 44px; } }
+/* a group with a single photo sits in the middle */
+.krybbe .kr-world.kr-one { grid-template-columns: minmax(0, 320px); justify-content: center; }

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Familien Jervad</title>
-  <meta name="description" content="Familien Jervads hjemmeside – have og gospel. Siden er under opbygning.">
+  <meta name="description" content="Inge og Karsten Jervads hjemmeside: Inges have og julekrybber, sommerhuset i Virksund og gospel.">
   <meta name="theme-color" content="#f6f1e7">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="season.js"></script>
 </head>
-<body>
+<body class="home">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <ellipse id="petal" cx="0" cy="-15" rx="6" ry="13"/>
@@ -259,9 +259,7 @@
       <use href="#julehjerte" transform="translate(1200 67) scale(1.6)"/>
     </svg>
     <section class="hero">
-      <p class="eyebrow">Velkommen hos</p>
       <h1><span class="h1-lead">Familien</span> Jervad</h1>
-      <p class="lede">Siden er under opbygning. Kig forbi igen snart.</p>
     </section>
 
     <figure class="scene" aria-hidden="true">
@@ -3935,60 +3933,66 @@
       </svg>
     </figure>
 
-    <div class="cards">
-      <section class="card-group" aria-labelledby="group-inge">
-        <p class="group-label" id="group-inge">Inge</p>
-        <a class="card card-garden" href="haven.html">
-          <svg class="icon" viewBox="-30 -36 60 60" aria-hidden="true">
-            <g class="season season-spring" fill="#e2574c" transform="translate(0 6) scale(1.65)"><use href="#tulip"/></g>
-            <g class="season season-summer" transform="translate(0 -6) scale(1.05)"><use href="#sunhead"/></g>
-            <g class="season season-autumn" fill="#d9622b" transform="translate(0 -6) scale(1.9)"><use href="#mapleleaf"/></g>
-            <g class="season season-winter-only" style="color:#6f95b0" transform="translate(0 -6) scale(2.4)"><use href="#snowflake"/></g>
-            <g class="season season-christmas" fill="#e0a52a" transform="translate(0 -6) scale(2.3)"><use href="#star"/></g>
-          </svg>
-          <h2>Haven</h2>
-          <p>Billeder fra haven gennem året.</p>
-        </a>
-        <a class="card card-krybbe" href="julekrybber.html">
-          <svg class="icon" viewBox="-30 -36 60 60" aria-hidden="true">
-            <g transform="translate(0 2) scale(1.3)">
-            <use href="#star" fill="#f2c14e" transform="translate(0 -20) scale(.8)"/>
-            <g stroke="#f6e7c8" stroke-width="2.6" stroke-linecap="round" fill="none">
-              <path d="M-15 0 L-9 16 M15 0 L9 16 M-15 16 L-5 0 M15 16 L5 0"/>
-            </g>
-            <path d="M-18 -4 C-12 -9 12 -9 18 -4 L14 4 L-14 4 Z" fill="#e7b85a"/>
-            <path d="M-14 -6 l3 -4 M-8 -8 l1 -5 M-2 -8 l-1 -5 M4 -8 l2 -4 M10 -7 l3 -4" stroke="#f2d38a" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M-18 -2 L18 -2 L14 4 L-14 4 Z" fill="#8a4a2c"/>
-            </g>
-          </svg>
-          <h2>Julekrybber</h2>
-          <p>Billeder af julekrybber fra samlingen.</p>
-        </a>
+    <div class="story">
+      <section class="intro" aria-labelledby="intro-title">
+        <img class="intro-photo" src="billeder/inge-og-karsten-jervad-rund.jpg" alt="Inge og Karsten sidder på en badebro ved vandet">
+        <div class="intro-text">
+          <h2 id="intro-title">Her er vi, Karsten og Inge</h2>
+          <p>Vi vil gerne dele <strong>noget</strong> af det, vi holder af og bruger vores tid på: haven, gospelkoret og sommerhuset i Virksund.</p>
+          <p class="signed">– Karsten og Inge</p>
+        </div>
       </section>
-      <section class="card-group" aria-labelledby="group-begge">
-        <p class="group-label" id="group-begge">Inge &amp; Karsten</p>
-        <a class="card card-photo" href="virksund.html">
-          <img class="card-img" src="billeder/virksund-2008/img_9069.jpg" alt="">
-          <div class="card-body">
-            <svg class="icon" viewBox="-30 -36 60 60" aria-hidden="true">
-              <g transform="translate(0 -4) scale(1.25)">
-                <path d="M-1 -22 L-1 6" stroke="#f6f1e7" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M1 -20 C9 -12 13 -3 14 3 L1 3 Z" fill="#f6f1e7"/>
-                <path d="M-3 -16 C-8 -9 -11 -3 -12 3 L-3 3 Z" fill="#f2c14e"/>
-                <path d="M-16 7 L16 7 L12 12 L-12 12 Z" fill="#f6f1e7"/>
-                <path d="M-18 16 q3 -2 6 0 t6 0 t6 0 t6 0 t6 0 t6 0" stroke="#bfe0f2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-              </g>
-            </svg>
-            <h2>Virksund</h2>
-            <p>Billeder fra Virksund og omegn, juni 2008.</p>
-          </div>
+
+      <p class="now">
+        <span class="season season-spring"><svg class="now-icon" viewBox="-30 -36 60 60" aria-hidden="true"><g fill="#e2574c" transform="translate(0 6) scale(1.65)"><use href="#tulip"/></g></svg><span class="now-when">Her i foråret:</span> Tulipanerne er sprunget ud i haven. <a href="haven.html">Se haven</a></span>
+        <span class="season season-summer"><svg class="now-icon" viewBox="-30 -36 60 60" aria-hidden="true"><g transform="translate(0 -6) scale(1.05)"><use href="#sunhead"/></g></svg><span class="now-when">Her i sommer:</span> Roserne blomstrer, og vi nyder sommeren ved vandet. <a href="virksund.html">Se Virksund</a></span>
+        <span class="season season-autumn"><svg class="now-icon" viewBox="-30 -36 60 60" aria-hidden="true"><g fill="#d9622b" transform="translate(0 -6) scale(1.9)"><use href="#mapleleaf"/></g></svg><span class="now-when">Her i efteråret:</span> Haven går på hæld, men georginerne blomstrer endnu. <a href="haven.html">Se haven</a></span>
+        <span class="season season-winter-only"><svg class="now-icon" viewBox="-30 -36 60 60" aria-hidden="true"><g style="color:#6f95b0" transform="translate(0 -6) scale(2.4)"><use href="#snowflake"/></g></svg><span class="now-when">Her i vinter:</span> Haven hviler under frosten. <a href="haven.html">Se den fra sommerhalvåret</a></span>
+        <span class="season season-christmas"><svg class="now-icon" viewBox="-30 -36 60 60" aria-hidden="true"><g fill="#e0a52a" transform="translate(0 -6) scale(2.3)"><use href="#star"/></g></svg><span class="now-when">Her i december:</span> Julekrybberne er pakket ud og står fremme. <a href="julekrybber.html">Se samlingen</a></span>
+      </p>
+
+      <article class="chapter chapter-garden">
+        <a class="chapter-img" href="haven.html" tabindex="-1" aria-hidden="true"><img src="billeder/haven/img_7590.jpg" alt=""></a>
+        <div class="chapter-text">
+          <h2><a href="haven.html">Haven</a></h2>
+          <p>Haven har været vores frirum i mange år. Her kan du følge den gennem årstiderne og se, hvordan vi, selvom vi har en frodigt blomstrende have, prøver at give plads til naturen med masser af insekter, fugle og alt det andet levende.</p>
+          <p class="signed">– Karsten og Inge</p>
+          <a class="chapter-more" href="haven.html">Gå med ind i haven</a>
+        </div>
+      </article>
+
+      <article class="chapter chapter-krybbe">
+        <a class="chapter-img" href="julekrybber.html" tabindex="-1" aria-hidden="true"><img src="billeder/julekrybber/img_2449.jpg" alt=""></a>
+        <div class="chapter-text">
+          <p class="chapter-kicker">Inges samling</p>
+          <h2><a href="julekrybber.html">Julekrybber</a></h2>
+          <p>Jeg samler på julekrybber. Samlingen har været vist i sognegårde, på skoler, bibliotek og på Silkeborg Museum.</p>
+          <p class="signed">– Inge</p>
+          <a class="chapter-more" href="julekrybber.html">Se samlingen</a>
+        </div>
+      </article>
+
+      <article class="chapter chapter-virksund">
+        <a class="chapter-img" href="virksund.html" tabindex="-1" aria-hidden="true"><img src="billeder/virksund-2008/img_9069.jpg" alt=""></a>
+        <div class="chapter-text">
+          <p class="chapter-kicker">Vores sommerhus</p>
+          <h2><a href="virksund.html">Virksund</a></h2>
+          <p>Sommerhuset ved vandet er der, hvor vi slapper af. Billederne er fra en sommer i 2008: huset, kirken, roserne og færgen.</p>
+          <a class="chapter-more" href="virksund.html">Se billederne</a>
+        </div>
+      </article>
+
+      <article class="chapter chapter-gospel">
+        <a class="chapter-img" href="gospel.html" tabindex="-1" aria-hidden="true">
+          <img src="billeder/gospel-kor.svg" alt="" width="800" height="600" loading="lazy">
         </a>
-        <a class="card card-gospel" href="gospel.html">
-          <svg class="icon" viewBox="-12 -46 56 56" aria-hidden="true" fill="#f6f1e7"><use href="#notes2"/></svg>
-          <h2>Gospel</h2>
-          <p>Sang og musik kommer her.</p>
-        </a>
-      </section>
+        <div class="chapter-text">
+          <p class="chapter-kicker">Vi synger</p>
+          <h2><a href="gospel.html">Gospel</a></h2>
+          <p>Vi synger begge i Aggersborg gospelkor. Snart kommer der lidt her om koret, musikken og de koncerter, vi har været med til.</p>
+          <a class="chapter-more" href="gospel.html">Læs mere</a>
+        </div>
+      </article>
     </div>
   </main>
 
