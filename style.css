@@ -557,7 +557,19 @@ a.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 }
 .foot p { margin: 0; }
 /* who built the site: quieter than the line above, so the site stays clearly theirs */
-.foot .foot-credit { margin-top: 3px; font-size: .78rem; opacity: .75; }
+.foot .foot-owner,
+.foot .foot-credit { white-space: nowrap; }
+.foot .foot-credit { font-size: .9em; opacity: .75; }
+.foot .foot-dot { margin: 0 .35em; }
+/* the name is a link, but looks like the rest of the line until hovered */
+.foot .foot-credit a { color: inherit; text-decoration: none; text-underline-offset: 3px; }
+.foot .foot-credit a:hover,
+.foot .foot-credit a:focus-visible { text-decoration: underline; }
+/* too narrow for one line (small phones): the credit goes on its own line, without the dot */
+@media (max-width: 400px) {
+  .foot .foot-credit { display: block; margin-top: 2px; }
+  .foot .foot-dot { display: none; }
+}
 
 /* soft light and darker patches inside the coloured bands, like a watercolour wash
    (one stretched image per band, so there are no tile edges) */
